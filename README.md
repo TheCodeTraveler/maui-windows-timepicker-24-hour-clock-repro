@@ -5,25 +5,25 @@
 new TimePicker { Time = new TimeSpan(19, 5, 0) };
 ```
 
-On Windows, this `TimePicker` uses a 12-hour clock. For a German user it shows `7 05 .`, with no AM or PM. 07:05 shows `7 05`, so only a full stop tells them apart.
+On Windows, this `TimePicker` uses a 12-hour clock. For a German user it shows `7 05 .`, with no AM or PM. 07:05 shows `7 05`, so only a full stop tells evening from morning.
 
 .NET MAUI sets `ClockIdentifier` to `12HourClock` for every `Format` without an uppercase `H`. A plain WinUI `TimePicker` follows the user's clock.
 
 ## Run it
 
-On Windows, with the .NET 11.0.100 SDK:
+On Windows, with the .NET 11 SDK (11.0.100 or a later 11.0.1xx):
 
 ```powershell
 dotnet workload install maui-windows --version 11.0.100.1
 dotnet build -c Release
 ```
 
-The bug needs a user with a 24-hour clock. If yours has a 12-hour clock, switch first, and switch back afterwards:
+The bug needs a user with a 24-hour clock. If yours has a 12-hour clock, switch first. This switches back when you close the app:
 
 ```powershell
 $originalCulture = (Get-Culture).Name
 Set-Culture de-DE
-.\bin\Release\net11.0-windows10.0.19041.0\win-x64\TimePickerRepro.exe
+Start-Process .\bin\Release\net11.0-windows10.0.19041.0\win-x64\TimePickerRepro.exe -Wait
 Set-Culture $originalCulture
 ```
 
@@ -55,6 +55,6 @@ It uploads each run's log, a picture of the screen and the package versions.
 
 ## Versions
 
-- .NET SDK 11.0.100, workload set 11.0.100.1
+- .NET SDK 11.0.101, workload set 11.0.100.1
 - Microsoft.Maui.Controls 11.0.20
 - Microsoft.WindowsAppSDK 2.5.1 (Microsoft.WindowsAppSDK.WinUI 2.3.9)
