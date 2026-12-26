@@ -44,8 +44,13 @@ The page shows the expected clock, and what each picker does:
 ## Workaround
 
 ```csharp
-timePicker.Format = CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern;
+if (OperatingSystem.IsWindows())
+{
+	timePicker.Format = CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern;
+}
 ```
+
+Keep the check when the app also runs on Android. There, the default `"t"` follows the device's clock setting, and in cultures such as `es-ES` the pattern is `H:mm`, which opens a clock with AM and PM: https://github.com/dotnet/maui/issues/42477
 
 ## Automated run
 
