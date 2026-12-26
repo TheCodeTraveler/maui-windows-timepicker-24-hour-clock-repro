@@ -9,6 +9,8 @@ On Windows, this `TimePicker` uses a 12-hour clock. For a German user it shows `
 
 .NET MAUI sets `ClockIdentifier` to `12HourClock` for every `Format` without an uppercase `H`. A plain WinUI `TimePicker` follows the user's clock.
 
+Reported as https://github.com/dotnet/maui/issues/42474.
+
 ## Run it
 
 On Windows, with the .NET 11 SDK (11.0.100 or a later 11.0.1xx):
