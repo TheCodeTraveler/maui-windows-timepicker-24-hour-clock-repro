@@ -5,7 +5,7 @@
 new TimePicker { Time = new TimeSpan(19, 5, 0) };
 ```
 
-On Windows, this `TimePicker` uses a 12-hour clock. For a German user it shows `7 05 .`, with no AM or PM.
+On Windows, this `TimePicker` uses a 12-hour clock. For a German user it shows `7 05 .`, with no AM or PM. 07:05 shows `7 05`, so only a full stop tells them apart.
 
 .NET MAUI sets `ClockIdentifier` to `12HourClock` for every `Format` without an uppercase `H`. A plain WinUI `TimePicker` follows the user's clock.
 
@@ -33,8 +33,8 @@ The page shows the expected clock, and what each picker does:
 
 | Picker | German user | American user |
 | --- | --- | --- |
-| Default `Format`, 19:05 | Bug: 12-hour clock | 7 05 PM |
-| Default `Format`, 07:05 | Bug: same text as 19:05 | 7 05 AM |
+| Default `Format`, 19:05 | Bug: 12-hour clock, shows `7 05 .` | 7 05 PM |
+| Default `Format`, 07:05 | Bug: 12-hour clock, shows `7 05` | 7 05 AM |
 | Control: `Format = "HH:mm"` | 19 05 | 19 05 |
 | Workaround: `Format` = the culture's `ShortTimePattern` | 19 05 | 7 05 PM |
 | Control: plain WinUI `TimePicker` | 19 05 | 7 05 PM |

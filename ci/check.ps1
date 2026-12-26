@@ -27,12 +27,12 @@ function Test-Picker($description, $culture, $picker, $clock, $shownPattern) {
     Write-Check $description ($observed -and $observed.Clock -eq $clock -and $observed.Shown -match $shownPattern)
 }
 
-Test-Picker 'BUG: de-DE, default Format, 19:05 is on a 12-hour clock' 'de-DE' 'default-evening' '12HourClock' '^7 05 '
-Test-Picker 'BUG: de-DE, default Format, 07:05 is on a 12-hour clock' 'de-DE' 'default-morning' '12HourClock' '^7 05 '
+Test-Picker 'BUG: de-DE, default Format, 19:05 is on a 12-hour clock' 'de-DE' 'default-evening' '12HourClock' '^7 05 \.$'
+Test-Picker 'BUG: de-DE, default Format, 07:05 is on a 12-hour clock' 'de-DE' 'default-morning' '12HourClock' '^7 05 $'
 
 $evening = Read-Picker 'de-DE' 'default-evening'
 $morning = Read-Picker 'de-DE' 'default-morning'
-Write-Check 'BUG: de-DE, 19:05 and 07:05 show the same text' ($evening -and $morning -and $evening.Shown -ceq $morning.Shown)
+Write-Check 'BUG: de-DE, only a full stop tells 19:05 from 07:05' ($evening -and $morning -and $evening.Shown -ceq "$($morning.Shown).")
 
 Test-Picker 'CONTROL: de-DE, Format HH:mm shows 19 05' 'de-DE' 'HHmm' '24HourClock' '^19 05$'
 Test-Picker 'CONTROL: de-DE, a plain WinUI TimePicker shows 19 05' 'de-DE' 'plain-winui' '24HourClock' '^19 05$'
